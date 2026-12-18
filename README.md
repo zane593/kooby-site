@@ -19,11 +19,13 @@ supporting pages.
 
 - The landing page is `src/pages/index.astro`; `/install/`, `/security/`, `/recovery/` and `/license/`
   are the pages linked from its install section and footer.
-- `public/screens/` lists the PNG renders the homepage expects; see `public/screens/README.md`. The site
+- `public/screens/` lists the PNG renders the homepage expects; see `docs/screens.md`. The site
   builds and passes without them until real renders from Kooby's own drawing code are supplied.
 - The install command and hashes on the page are clearly marked placeholders until a release fills them.
 - Dependencies are pinned exactly in `package.json`: `astro` 7.5.2, `tailwindcss` 4.3.5 and
   `@tailwindcss/vite` 4.3.5 (all MIT). `package-lock.json` is kept.
+- Dependency licences and notices: `docs/DEPENDENCY-LICENSES.md`; the notice published with the site is
+  `public/third-party-notices.txt`.
 
 ## Deployment (owner only)
 

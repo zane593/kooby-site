@@ -62,12 +62,12 @@ if (existsSync(indexPath)) {
     check(img !== null, `screen image /screens/${name}.png is referenced`);
     check(img !== null && /alt="[^"]+"/i.test(img[0]), `screen image ${name}.png has alt text`);
   }
-  const screensReadme = 'public/screens/README.md';
-  check(existsSync(screensReadme), 'public/screens/README.md documents the expected PNG names');
+  const screensReadme = 'docs/screens.md';
+  check(existsSync(screensReadme), 'docs/screens.md documents the expected PNG names');
   if (existsSync(screensReadme)) {
     const readme = readFileSync(screensReadme, 'utf8');
     for (const name of ['library.png', 'reader.png', 'contents.png']) {
-      check(readme.includes(name), `public/screens/README.md lists ${name}`);
+      check(readme.includes(name), `docs/screens.md lists ${name}`);
     }
   }
 
@@ -170,6 +170,14 @@ if (existsSync(indexPath)) {
     check(workflow.includes('actions/deploy-pages@'), 'workflow uses actions/deploy-pages');
   }
 }
+
+// Only page content is published: build tools (some LGPL, such as sharp/libvips) must never reach dist/.
+for (const entry of readdirSync(dist, { recursive: true })) {
+  if (statSync(join(dist, entry)).isFile()) {
+    check(/\.(html|css|png)$/.test(entry) || entry === 'third-party-notices.txt', `unexpected published file: ${entry}`);
+  }
+}
+check(existsSync(join(dist, 'third-party-notices.txt')), 'third-party-notices.txt is published');
 
 if (failures.length > 0) {
   console.error(`Built-site check failed (${failures.length}):`);
