@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Install Kooby — Kooby"
+  description="How to install Kooby on a supported Kobo e-reader from an Apple Silicon Mac."
+>
+  <div class="wrap doc">
+    <p class="label">Kooby</p>
+    <h1>Install Kooby</h1>
+    <p>
+      Kooby is a private beta. The public install command and hashes are placeholders until v0.2.0 is signed
+      and published; this guide describes the v0.2.0 computer install from the Release repository.
+    </p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>
+        A Kobo Clara Colour on stock firmware <code>4.46.23852</code> (supported) or <code>6.0.279225</code> (experimental). Anything else is refused before anything is written.
+      </li>
+      <li>An Apple Silicon Mac and a USB cable.</li>
+      <li>
+        Your books are not touched, but copy anything you cannot lose anyway. Charge the Kobo and set its
+        date, time and time zone in its own settings.
+      </li>
+    </ul>
+    <p>
+      KOReader and NickelMenu are not needed and are never modified, whether or not they are on your Kobo.
+    </p>
+
+    <h2>Install</h2>
+    <ol>
+      <li>Connect the Kobo by USB and tap <strong>Connect</strong> on the device.</li>
+      <li>
+        On the homepage, copy the install command shown for the published release together with the installer
+        and Mac verifier SHA-256 hashes. It fetches the installer from the public Release repository with
+        curl, checks its SHA-256, and only then runs it. Never use a command from anywhere else.
+      </li>
+      <li>
+        The installer downloads and verifies the signed release and asks before it writes anything. Add <code>--dry-run</code> at the end to preview: it reads the Kobo, verifies the release and prints what it would write, and writes nothing. It refuses, and writes nothing, if the release signature, any file, the model, the firmware or the free space is wrong.
+      </li>
+      <li>Answer <code>y</code> at the question.</li>
+      <li>
+        Eject the Kobo from the computer and unplug it. Do not delete or edit anything under <code>.kobo</code> or <code>.adds</code>.
+      </li>
+      <li>
+        The Kobo applies the system part when it next starts. On <code>4.46.23852</code> the stock software
+        extracts it and restarts the device once by itself. Wait for the home screen.
+      </li>
+    </ol>
+    <p>Running the same command again is safe: an interrupted install resumes.</p>
+
+    <h2>Open Kooby</h2>
+    <p>
+      After a restart, wait about 30 seconds on the home screen before opening Kooby: earlier taps are
+      ignored and it looks as if Kooby does not open. Then the library has one new book called Kooby, with the
+      Kooby cover. Tap it. The screen shows &ldquo;Opening Kooby...&rdquo; and the Kooby home screen appears.
+      Use the Exit button on the Kooby bar to return to the stock library. Kooby starts only on a deliberate
+      tap on that book.
+    </p>
+    <p>
+      If Kooby does not start, the stock software is unaffected and keeps working. See the <a href="/recovery/">recovery guide</a>.
+    </p>
+
+    <h2>Check that it worked</h2>
+    <ul>
+      <li>The bar at the top of Kooby shows the right time. If it shows no time, set the Kobo's time zone and open Kooby again.</li>
+      <li>The library has exactly one Kooby row. Kooby's other files are stored under hidden names so the stock library does not list them.</li>
+      <li>
+        On <code>4.46.23852</code>, after the first start the file <code>.adds/koob/koboroot.log</code> on
+        the visible storage records what the boot entry did (it is readable over USB). It is a diagnostic
+        aid, not part of the product.
+      </li>
+    </ul>
+
+    <h2>Readest sync (optional)</h2>
+    <p>
+      Kooby has no built-in Readest server settings. To use Readest sync, put a file named <code>readest.json</code> in <code>.adds/koob-p4-r1/data/</code> on the Kobo's visible storage, with Kooby closed. It holds the project URL, the project's public key and, optionally, the storage hosts. It never holds a password or a token. Then in Kooby open Settings &gt; Plugins &gt; Readest Sync, turn on Enabled and Network access, and sign in with the QR code.
+    </p>
+
+    <h2>Uninstall</h2>
+    <p>
+      Run the install command again with <code>--uninstall</code> added at the end (add <code>--dry-run</code> to preview). This removes the Kooby files from the visible storage, and the system part completes on the Kobo's next start after you eject. Your reading data under <code>.adds/koob-p4-r1/data</code> is kept; <code>--purge-data</code> deletes it and asks you to type <code>DELETE</code> first. The <a href="/recovery/">recovery guide</a> covers the case where the signed uninstall cannot be used.
+    </p>
+
+    <h2>Firmware updates</h2>
+    <p>
+      A stock firmware update removes Kooby from the system partition. Your books and reading data stay, and
+      Kooby does nothing until a release lists the new firmware build. To stay on a supported build, do not
+      accept firmware updates while you rely on Kooby. See the <a href="/#devices">supported devices</a>.
+    </p>
+  </div>
+</Base>

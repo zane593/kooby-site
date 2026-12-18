@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Recovery and uninstall — Kooby"
+  description="What to do when Kooby misbehaves, how to switch it off, uninstall it, or restore your Kobo."
+>
+  <div class="wrap doc">
+    <p class="label">Kooby</p>
+    <h1>Recovery and uninstall</h1>
+    <p>
+      What to do when Kooby misbehaves, when you want it gone, or when the Kobo itself needs a fresh start.
+      Steps are ordered from cheapest to most drastic; stop at the first one that gives you a normal Kobo back.
+      Your books and your Kooby reading data are not touched by steps 1 to 4.
+    </p>
+    <p class="muted">
+      This page summarises the recovery guide for the v0.1 private beta. Recovery for v0.2.0's in-app updates
+      and two-slot system updates will be added before v0.2.0 is published.
+    </p>
+
+    <h2>Supported firmware</h2>
+    <p>
+      <strong>4.46.23852</strong> (primary) and <strong>6.0.279225</strong> (experimental). The file the Kobo
+      reads differs and the tools pick it for you.
+    </p>
+
+    <h2>0. If the Kobo will not start normally</h2>
+    <p>
+      Hold the power button for about 10 seconds (Kobo's own hard power-off), then start it again. Kooby never
+      blocks Nickel's boot: it starts after Nickel, detached. If three starts in a row are not confirmed
+      healthy, Kooby turns itself off (step 2), so a boot loop cannot last. If the screen still does not reach
+      the Home screen, go to step 5.
+    </p>
+
+    <h2>1. Switch Kooby off without removing it: the disable marker</h2>
+    <ol>
+      <li>Connect the Kobo by USB and let it mount.</li>
+      <li>
+        Create an empty file <code>.adds/koob/disable</code> on the Kobo volume (create the <code>.adds/koob</code> folder first if it is missing). From a terminal: <code>touch /Volumes/KOBOeReader/.adds/koob/disable</code>. Use a terminal, not a Finder copy, so no <code>._disable</code> helper file is made.
+      </li>
+      <li>Eject, unplug, restart the Kobo.</li>
+    </ol>
+    <p>
+      At the next start Kooby's boot hook never starts the supervisor, and on 4.46 the launcher self-test is
+      skipped too, so no Kooby code runs. Tapping the Kooby book only opens it as an ordinary book in Nickel.
+      To switch Kooby back on, delete the file and restart.
+    </p>
+
+    <h2>2. The boot-count ladder (automatic)</h2>
+    <p>
+      Each time the boot hook starts the supervisor it first records an attempt file <code>.adds/koob/state/boot-attempt-N</code> (N = 1, 2, 3). The supervisor deletes those files once it has run healthy for 60 seconds. If a fourth start finds three unconfirmed attempts, the hook writes <code>.adds/koob/state/disabled-by-bootcount</code> and starts nothing. Anything unreadable or out of order in <code>state/</code> also means &ldquo;disabled&rdquo;.
+    </p>
+    <p>
+      To re-enable after fixing the cause: delete the <code>.adds/koob/state</code> folder over USB and
+      restart (or reinstall, which resets the ladder). The <code>disable</code> marker is separate and is
+      never cleared automatically.
+    </p>
+
+    <h2>3. Signed uninstall (the normal way to remove Kooby)</h2>
+    <p>
+      On your computer, with the Kobo connected, run the install command with <code>--uninstall</code> added at
+      the end (add <code>--dry-run</code> as well to preview, which writes nothing). Use the version and the
+      hashes of the release that is installed. The installer downloads the same signed release, verifies the
+      signature and every hash, removes Kooby's own files from the Kobo volume, and places the uninstall
+      archive; eject and unplug, and the Kobo applies it at its next start.
+    </p>
+    <p>
+      Add <code>--purge-data</code> to delete reading data under <code>.adds/koob-p4-r1/data/</code>; it asks
+      you to type <code>DELETE</code> first. Books are never touched. A re-run of the same command is safe at
+      any point.
+    </p>
+
+    <h2>4. Emergency uninstall (no network, no usable release)</h2>
+    <p>
+      Needs a clean checkout of the Kooby repository on your computer and a copy of the Kobo's <code>.kobo/version</code> file. It rebuilds the uninstall archive locally from the repository (no signature, nothing taken from a kit) and stages one file: <code>.kobo/KoboRoot.tgz</code> for firmware 4.46.23852, <code>.kobo/update.tar</code> for 6.0.279225. Any other firmware is refused and nothing is staged. Nothing is copied to the Kobo for you: copy the staged file to the same place on the mounted volume, eject and restart. This is a development path and has not been run on a Kobo (NOT_RUN).
+    </p>
+
+    <h2>5. Last resort: reinstall Kobo's official firmware</h2>
+    <p>
+      If Nickel itself does not recover, install Kobo's own firmware package; this replaces the system
+      partition and therefore also removes Kooby's system part. Books and the onboard volume are kept. Use
+      Kobo's published instructions &ldquo;Manually Updating your Kobo eReader device Firmware&rdquo;:
+      download the update package for your model from Kobo, copy its contents into the <code>.kobo</code> folder of the volume, eject, and let the Kobo install it at the next start. Do not copy a Kooby archive
+      at the same time. To use Kooby again afterwards, run the install command once more. This path follows
+      Kobo's documentation only and has not been run by us (NOT_RUN).
+    </p>
+
+    <h2>Going back to an older release</h2>
+    <p>
+      A manual downgrade, installing an older signed release over a newer one, is refused and writes nothing.
+      Kooby's tooling can return to the previous release by itself when a new release, applied as a trial,
+      fails to start healthy; the v0.1 computer installer applies a release directly, without a trial, so it
+      has no automatic return. If a release misbehaves: step 1 or 3 here, then wait for a newer release.
+    </p>
+
+    <h2>A stock firmware update removes Kooby</h2>
+    <p>
+      A normal Kobo software update replaces the whole system partition, so Kooby's system part is gone
+      afterwards and Kooby stays off. Your books and reading data stay. Kooby comes back only with a release
+      that lists the new firmware. Do not update the Kobo to install Kooby, and do not opt into Kobo's 6.x
+      Beta if you want the supported firmware.
+    </p>
+  </div>
+</Base>

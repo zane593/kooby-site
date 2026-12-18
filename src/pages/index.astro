@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+
+const points = [
+  {
+    title: 'Its own engine',
+    body: 'Kooby is written from scratch in Rust: the reader, the layout and the interface. No web view, no toolkit — just a reading app built for the job.',
+  },
+  {
+    title: 'Works offline',
+    body: 'Read and keep your place without a connection. Network features such as sync and online lookups are optional and only run when you choose.',
+  },
+  {
+    title: 'Made for e-ink',
+    body: 'A calm paper-and-ink interface in Gray8, with high contrast, square edges and states that stay readable in greyscale. One update per frame, no idle redraws.',
+  },
+  {
+    title: "Lives beside Kobo's own software",
+    body: "Kooby installs under the stock Kobo software and does not replace it. Nickel keeps working, and Kooby starts only when you tap its book in the library.",
+  },
+];
+
+const screens = [
+  {
+    file: 'library',
+    title: 'Library',
+    alt: 'Kooby Library screen with a shelf of synthetic books',
+    caption: 'The library shelf.',
+  },
+  {
+    file: 'reader',
+    title: 'Reader',
+    alt: 'Kooby Reader screen showing a synthetic book',
+    caption: 'A book open in the reader.',
+  },
+  {
+    file: 'contents',
+    title: 'Contents',
+    alt: 'Kooby Contents screen for a synthetic book',
+    caption: 'The contents of the same book.',
+  },
+];
+
+const roadmap = [
+  {
+    title: 'v0.2.0 — in development',
+    body: 'Over-the-air app updates and, after a separate consent step, system updates with automatic return to the previous release. Data-compatible releases, a public Release repository, and computer installs with curl instead of gh. The install command and hashes will appear on this page when it is published.',
+  },
+  {
+    title: 'v0.2.1 — planned',
+    body: 'A small visible app-only improvement, delivered over the air without a restart and confirmed on a Kobo.',
+  },
+  {
+    title: 'v0.2.2 — planned',
+    body: 'A minimal change to the system part, delivered over the air with consent and validated on a Kobo as a joint confirmation of app and system.',
+  },
+  {
+    title: 'Before opening to more people',
+    body: 'Automatic over-the-air pickup of signed trust documents (for key revocation) must ship before Kooby is opened beyond its maintainer. Other Kobo models and firmware builds will be listed only after real-device acceptance.',
+  },
+];
+---
+
+<Base
+  title="Kooby — A little bookshop in your pocket."
+  description="Kooby is a from-scratch reading app for Kobo e-readers: its own engine, works offline, made for e-ink, and lives beside Kobo's own software."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label">A reading app for Kobo e-readers</p>
+        <h1 id="hero-title" class="display">A little bookshop in your pocket.</h1>
+        <p class="hero__lede">
+          Kooby is a reading app for Kobo e-readers, written from scratch in Rust. A warm paper-and-ink
+          interface, a real reader and your library, tucked beside the Kobo's own software.
+        </p>
+        <div class="hero__meta">
+          <span class="badge">Private beta</span>
+          <span class="muted">v0.1.3 is available to invited testers. The public release arrives with v0.2.0.</span>
+        </div>
+        <div class="hero__actions">
+          <a class="button" href="#points">See what makes it different</a>
+          <a class="button button--ghost" href="#install">Install summary</a>
+        </div>
+      </div>
+      <figure class="hero__art">
+        <img
+          src="/kooby-icon-1024.png"
+          width="1024"
+          height="1024"
+          alt="Kooby's cat asleep on a stack of books"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="points" aria-labelledby="points-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Four things to know</p>
+        <h2 id="points-title" class="heading">A reader that minds the screen</h2>
+        <p class="section__intro">
+          Kooby is small on purpose: one reading app, shaped around the e-ink display and the Kobo it runs on.
+        </p>
+      </div>
+      <div class="cards">
+        {
+          points.map((point) => (
+            <article class="card">
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Screens</p>
+        <h2 id="screens-title" class="heading">Real screens, rendered by Kooby</h2>
+        <p class="section__intro">
+          Every screen is rendered by Kooby's own drawing code with synthetic books — not a mock-up, and no
+          real library or personal data. The PNG renders will be supplied before publication; this page builds
+          without them and shows their descriptions until they arrive.
+        </p>
+      </div>
+      <div class="screens">
+        {
+          screens.map((screen) => (
+            <figure class="screen">
+              <div class="screen__frame">
+                <img
+                  src={`/screens/${screen.file}.png`}
+                  width="1072"
+                  height="1448"
+                  loading="lazy"
+                  decoding="async"
+                  alt={screen.alt}
+                />
+              </div>
+              <figcaption>
+                <strong>{screen.title}</strong>
+                <span>{screen.caption} Rendered by Kooby's own drawing code with synthetic books.</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="devices" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Supported devices</p>
+        <h2 id="devices-title" class="heading">One device, two stock firmware builds</h2>
+        <p class="section__intro">
+          Kooby installs under the stock Kobo software and does not replace it. A release lists its supported
+          builds exactly; everything else is refused before anything is written.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="devices">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Device</th>
+              <th scope="col">Stock firmware</th>
+              <th scope="col">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Tier">Supported (primary)</td>
+              <td data-label="Device">Kobo Clara Colour (product 393)</td>
+              <td data-label="Stock firmware"><code>4.46.23852</code></td>
+              <td data-label="Meaning">
+                The build every release candidate is tested on. A defect here blocks the release.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Experimental</td>
+              <td data-label="Device">Kobo Clara Colour (product 393)</td>
+              <td data-label="Stock firmware"><code>6.0.279225</code> (Kobo's optional Beta)</td>
+              <td data-label="Meaning">
+                Installable and has more device history, but stays experimental and is not part of the release
+                gate until it passes the same acceptance campaign on the release candidate.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Not supported, refused</td>
+              <td data-label="Device">any other model</td>
+              <td data-label="Stock firmware">any</td>
+              <td data-label="Meaning">The installer refuses before it writes anything.</td>
+            </tr>
+            <tr>
+              <td data-label="Tier">Not supported, refused</td>
+              <td data-label="Device">Kobo Clara Colour</td>
+              <td data-label="Stock firmware">
+                any other build (<code>6.1.286258</code> and other 6.x, other 4.x)
+              </td>
+              <td data-label="Meaning">
+                Same. A refused build is never &ldquo;probably fine&rdquo;: a release lists its builds exactly.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Check your firmware on the Kobo under Settings, Device information. The installer reads the same value
+        from <code>.kobo/version</code> and tells you what it found. A stock firmware update removes Kooby: the
+        device starts normal stock software, your books and reading data stay, and Kooby does nothing until a
+        release lists the new build.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Install</p>
+        <h2 id="install-title" class="heading">Install from a computer</h2>
+        <p class="section__intro">
+          Kooby is a private beta today. The public install command and its hashes arrive when v0.2.0 is
+          signed and published; until then the fields below are clearly marked placeholders. The command uses
+          curl against the Release repository, with no GitHub CLI.
+        </p>
+      </div>
+      <div class="install-grid">
+        <div>
+          <ol class="steps">
+            <li>
+              Check that your Kobo is a Clara Colour on stock firmware <code>4.46.23852</code> (supported) or <code>6.0.279225</code> (experimental).
+            </li>
+            <li>Connect the Kobo by USB and tap <strong>Connect</strong> on the device.</li>
+            <li>
+              On an Apple Silicon Mac, run the command from this page when it is published. It fetches the
+              installer from the Release repository, checks its SHA-256, then runs it.
+            </li>
+            <li>
+              The installer verifies the signed release, your model, firmware and free space before writing
+              anything. Eject and unplug; the Kobo applies the system part at its next start.
+            </li>
+          </ol>
+          <p class="note">
+            <a href="/install/">Read the full install guide</a> or visit the <a href="https://github.com/zane593/kooby-releases">Release repository</a>.
+          </p>
+        </div>
+        <div>
+          <div class="placeholder" data-placeholder="install-command">
+            <p class="placeholder__label">Placeholder — install command (filled in when v0.2.0 is published)</p>
+            <pre><code>INSTALL_COMMAND_PLACEHOLDER</code></pre>
+          </div>
+          <div class="placeholder" data-placeholder="installer-hash">
+            <dl>
+              <div>
+                <dt>Placeholder — installer SHA-256</dt>
+                <dd>INSTALLER_SHA256_PLACEHOLDER</dd>
+              </div>
+              <div>
+                <dt>Placeholder — Mac verifier SHA-256</dt>
+                <dd>VERIFIER_SHA256_PLACEHOLDER</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="note">
+            No command or real hash is shown until a release fills these placeholders. Never install from a
+            command copied from anywhere else.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changelog" aria-labelledby="changelog-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Changelog</p>
+        <h2 id="changelog-title" class="heading">What changed so far</h2>
+        <p class="section__intro">
+          All notable changes, newest first. Versions and evidence levels are kept as recorded in the project
+          changelog.
+        </p>
+      </div>
+      <div>
+        <article class="changelog-entry">
+          <h3>v0.1.3 — 16 December 2026</h3>
+          <p class="label">Private pre-release · installed on one Kobo</p>
+          <ul>
+            <li>
+              Published as a private pre-release and installed from GitHub on a Kobo with the one-line
+              command, then accepted as the stable v0.1 baseline.
+            </li>
+            <li>
+              Fixed Wi-Fi after a restart when Wi-Fi had not been used in the stock reader since: Kooby now
+              loads the missing modules and starts the Wi-Fi launcher as the stock reader does.
+            </li>
+            <li>README and install guide now ask to wait about 30 seconds after a restart before opening Kooby.</li>
+          </ul>
+        </article>
+        <article class="changelog-entry">
+          <h3>v0.1.2 — signed, never published</h3>
+          <p class="label">Superseded by v0.1.3</p>
+          <ul>
+            <li>Fixed a leftover Wi-Fi supplicant blocking Wi-Fi, and made the off-state network picker helpful.</li>
+            <li>The installer script hash check became part of the one-line command.</li>
+          </ul>
+        </article>
+        <article class="changelog-entry">
+          <h3>v0.1.1 — never published</h3>
+          <p class="label">Superseded by v0.1.2</p>
+          <ul>
+            <li>Wi-Fi control on the Clara Colour board, one-line install, and a kept Readest sign-in.</li>
+            <li>Compiled-in CA roots for HTTPS, and sync fixes for notes and deleted items.</li>
+          </ul>
+        </article>
+        <article class="changelog-entry">
+          <h3>v0.1.0 — not published</h3>
+          <p class="label">First tagged candidate</p>
+          <ul>
+            <li>Custom Rust reading build for Kobo e-readers: EPUB engine, layout, Gray8 UI, library, contents, annotations and Wi-Fi picker.</li>
+            <li>Support tiers, the 4.46 delivery track and launch only on a deliberate tap on the Kooby book.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">Roadmap</p>
+        <h2 id="roadmap-title" class="heading">Where Kooby is going</h2>
+        <p class="section__intro">A short public plan. Dates are not promised; releases ship when they pass their checks.</p>
+      </div>
+      <ol class="roadmap">
+        {
+          roadmap.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

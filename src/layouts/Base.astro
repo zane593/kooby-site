@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/kooby-icon-96.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__row">
+        <a class="brand" href="/">
+          <span>Kooby</span>
+          <span class="badge">Private beta</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/#points">Why Kooby</a>
+          <a href="/#screens">Screens</a>
+          <a href="/#devices">Devices</a>
+          <a href="/#install">Install</a>
+          <a href="/#changelog">Changelog</a>
+          <a href="/#roadmap">Roadmap</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
