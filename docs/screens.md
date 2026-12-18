@@ -2,8 +2,8 @@
 
 The homepage (`src/pages/index.astro`) references the PNG files below. They are supplied by the orchestrator as
 renders made by **Kooby's own drawing code with synthetic books** — no mock-ups and no real books or personal data.
-The page builds and passes its checks without these files; until they are present the `<img>` elements fall back to
-their alt text. Do not add fake screens here.
+Made on 2026-12-18 with Kooby's development gallery (`gallery -- screen home reader r-toc`, the reviewed pages), with
+its "Fixture" stamp switched off for the render, then converted from PGM to PNG. Do not add fake screens here.
 
 | File | Screen | Alt text on the page |
 |---|---|---|
