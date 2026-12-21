@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 
 <Base
@@ -83,7 +84,7 @@ import Base from '../layouts/Base.astro';
 
     <h2>3. Signed uninstall (the normal way to remove Kooby)</h2>
     <p>
-      On your computer, with the Kobo connected, run the <a href="/install/">install command</a> with
+      On your computer, with the Kobo connected, run the <a href={url('install/')}>install command</a> with
       <code>--uninstall</code> added at the end (add <code>--dry-run</code> as well to preview, which writes
       nothing). Use the version and the hashes of the release that is installed. The installer downloads the same
       signed release, verifies the signature and every hash, removes Kooby's own files from the Kobo volume, and

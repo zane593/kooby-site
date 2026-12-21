@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 
 const points = [
   {
@@ -97,7 +98,7 @@ const roadmap = [
       </div>
       <figure class="hero__art">
         <img
-          src="/kooby-icon-1024.png"
+          src={url('kooby-icon-1024.png')}
           width="1024"
           height="1024"
           alt="Kooby's cat asleep on a stack of books"
@@ -144,7 +145,7 @@ const roadmap = [
             <figure class="screen">
               <div class="screen__frame">
                 <img
-                  src={`/screens/${screen.file}.png`}
+                  src={url(`screens/${screen.file}.png`)}
                   width="1072"
                   height="1448"
                   loading="lazy"
@@ -258,7 +259,7 @@ const roadmap = [
             </li>
           </ol>
           <p class="note">
-            <a href="/install/">Read the full install guide</a> or visit the <a href="https://github.com/zane593/kooby-releases">Release repository</a>.
+            <a href={url('install/')}>Read the full install guide</a> or visit the <a href="https://github.com/zane593/kooby-releases">Release repository</a>.
           </p>
         </div>
         <div>

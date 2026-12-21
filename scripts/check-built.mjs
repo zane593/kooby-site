@@ -3,6 +3,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Same env vars as astro.config.mjs, so the check validates either deployment mode.
+const SITE = (process.env.SITE_URL || 'https://zane593.github.io').replace(/\/+$/, '');
+const BASE = `/${(process.env.BASE_PATH || '/kooby-site').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
+const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const failures = [];
 const check = (ok, message) => {
   if (!ok) failures.push(message);
@@ -41,8 +46,8 @@ if (existsSync(indexPath)) {
     "hero tagline 'A little bookshop in your pocket.' is present",
   );
   check(/private beta/i.test(html), 'hero shows a Private beta label');
-  const heroImg = html.match(/<img\b[^>]*src="\/kooby-icon-1024\.png"[^>]*>/i);
-  check(heroImg !== null, 'hero artwork /kooby-icon-1024.png is present');
+  const heroImg = html.match(new RegExp(`<img\\b[^>]*src="${re(BASE)}kooby-icon-1024\\.png"[^>]*>`, 'i'));
+  check(heroImg !== null, 'hero artwork kooby-icon-1024.png is present under the base path');
   check(
     heroImg !== null && /alt="[^"]*cat[^"]*books[^"]*"/i.test(heroImg[0]),
     'hero artwork alt text names the cat on books',
@@ -58,7 +63,7 @@ if (existsSync(indexPath)) {
   check(/rendered by Kooby(?:&#39;|')s own drawing code/i.test(html), 'screens are labelled as rendered by Kooby\'s own drawing code');
   check(/synthetic books/i.test(html), 'screens are labelled as using synthetic books');
   for (const name of ['library', 'reader', 'contents']) {
-    const img = html.match(new RegExp(`<img\\b[^>]*src="/screens/${name}\\.png"[^>]*>`, 'i'));
+    const img = html.match(new RegExp(`<img\\b[^>]*src="${re(BASE)}screens/${name}\\.png"[^>]*>`, 'i'));
     check(img !== null, `screen image /screens/${name}.png is referenced`);
     check(img !== null && /alt="[^"]+"/i.test(img[0]), `screen image ${name}.png has alt text`);
   }
@@ -98,7 +103,7 @@ if (existsSync(indexPath)) {
   check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.0 command');
   check(install.includes(RELEASE.installer), 'install section shows the installer SHA-256');
   check(install.includes(RELEASE.verifier), 'install section shows the Mac verifier SHA-256');
-  check(/href="\/install\/"/i.test(install), 'install section links to the full guide');
+  check(html.includes(`href="${BASE}install/"`) && install.includes(`href="${BASE}install/"`), 'install section links to the full guide');
   check(/kooby-releases/.test(install), 'install section references the Release repository');
 
   // Changelog and road map.
@@ -112,9 +117,9 @@ if (existsSync(indexPath)) {
   check(/0\.2\.1/.test(roadmap) && /0\.2\.2/.test(roadmap), 'roadmap mentions v0.2.1 and v0.2.2');
 
   // Footer links and the v1.0 source note.
-  check(/href="\/security\/"/i.test(html) && /security/i.test(html), 'footer links to the security policy');
-  check(/href="\/recovery\/"/i.test(html) && /recovery/i.test(html), 'footer links to the recovery guide');
-  check(/href="\/license\/"/i.test(html) && /license/i.test(html), 'footer links to the license');
+  check(html.includes(`href="${BASE}security/"`) && /security/i.test(html), 'footer links to the security policy');
+  check(html.includes(`href="${BASE}recovery/"`) && /recovery/i.test(html), 'footer links to the recovery guide');
+  check(html.includes(`href="${BASE}license/"`) && /license/i.test(html), 'footer links to the license');
   check(html.includes('https://github.com/zane593/kooby-releases'), 'footer links to the Release repository');
   check(html.includes('Source available at v1.0'), "footer says 'Source available at v1.0'");
 
@@ -138,7 +143,8 @@ if (existsSync(indexPath)) {
 
   // No external requests (CDN fonts, scripts, stylesheets, images or CSS urls).
   for (const { f, text } of allHtml) {
-    check(!/<link\b[^>]*href="https?:\/\//i.test(text), `no external <link> request in ${f}`);
+    // rel=canonical is metadata, not a request.
+    check(!/<link\b(?![^>]*rel="canonical")[^>]*href="https?:\/\//i.test(text), `no external <link> request in ${f}`);
     check(!/<img\b[^>]*src="https?:\/\//i.test(text), `no external image in ${f}`);
     check(!/<script\b[^>]*src="https?:\/\//i.test(text), `no external script in ${f}`);
   }
@@ -180,6 +186,44 @@ if (existsSync(indexPath)) {
     check(workflow.includes('actions/upload-pages-artifact@'), 'workflow uses actions/upload-pages-artifact');
     check(workflow.includes('actions/deploy-pages@'), 'workflow uses actions/deploy-pages');
   }
+}
+
+// Base path and SEO: every internal URL carries the base path and points to a file that exists.
+const resolved = (url) => {
+  const path = url.split(/[?#]/)[0].slice(BASE.length);
+  const file = join(dist, path.endsWith('/') || path === '' ? join(path, 'index.html') : path);
+  return existsSync(file) ? file : null;
+};
+for (const { f, text } of htmlFiles(dist).map((f) => ({ f, text: readFileSync(f, 'utf8') }))) {
+  const urls = [];
+  for (const m of text.matchAll(/\b(?:href|src|srcset|content)="([^"]*)"/gi)) {
+    for (const part of m[1].split(',')) urls.push(part.trim().split(/\s+/)[0]);
+  }
+  for (const raw of urls) {
+    const url = raw.replace(/&amp;/g, '&');
+    const ownAbsolute = url.startsWith(`${SITE}/`) || url === SITE;
+    if (ownAbsolute) {
+      check(url.startsWith(`${SITE}${BASE}`), `absolute URL ${url} keeps the base path in ${f}`);
+    }
+    if (!(ownAbsolute || (url.startsWith('/') && !url.startsWith('//')))) continue;
+    const local = ownAbsolute ? url.slice(SITE.length) : url;
+    check(local.startsWith(BASE), `internal URL ${url} starts with ${BASE} in ${f}`);
+    if (!local.startsWith(BASE)) continue;
+    const target = resolved(local);
+    check(target !== null, `internal URL ${url} points to a file in dist/ (${f})`);
+    const hash = local.split('#')[1];
+    if (target && hash && target.endsWith('.html')) {
+      check(new RegExp(`\\bid="${re(hash)}"`).test(readFileSync(target, 'utf8')), `anchor #${hash} exists for ${url} in ${f}`);
+    }
+  }
+  const canonical = text.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]*)"/i)?.[1];
+  const rel = f.slice(dist.length + 1).replace(/index\.html$/, '');
+  check(canonical === `${SITE}${BASE}${rel}`, `canonical is ${SITE}${BASE}${rel} in ${f} (got ${canonical})`);
+  const og = (name) => text.match(new RegExp(`<meta\\b[^>]*(?:property|name)="${name}"[^>]*content="([^"]*)"`, 'i'))?.[1];
+  check(og('og:url') === `${SITE}${BASE}${rel}`, `og:url matches the canonical URL in ${f}`);
+  check(og('og:image')?.startsWith(`${SITE}${BASE}`), `og:image is absolute under the base path in ${f}`);
+  check(og('twitter:image')?.startsWith(`${SITE}${BASE}`), `twitter:image is absolute under the base path in ${f}`);
+  check(og('og:title') && og('og:description') && og('twitter:card'), `Open Graph/Twitter basics in ${f}`);
 }
 
 // Only page content is published: build tools (some LGPL, such as sharp/libvips) must never reach dist/.

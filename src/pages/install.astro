@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 
 <Base
@@ -62,7 +63,7 @@ import Base from '../layouts/Base.astro';
       tap on that book.
     </p>
     <p>
-      If Kooby does not start, the stock software is unaffected and keeps working. See the <a href="/recovery/">recovery guide</a>.
+      If Kooby does not start, the stock software is unaffected and keeps working. See the <a href={url('recovery/')}>recovery guide</a>.
     </p>
 
     <h2>Check that it worked</h2>
@@ -83,14 +84,14 @@ import Base from '../layouts/Base.astro';
 
     <h2>Uninstall</h2>
     <p>
-      Run the install command again with <code>--uninstall</code> added at the end (add <code>--dry-run</code> to preview). This removes the Kooby files from the visible storage, and the system part completes on the Kobo's next start after you eject. Your reading data under <code>.adds/koob-p4-r1/data</code> is kept; <code>--purge-data</code> deletes it and asks you to type <code>DELETE</code> first. The <a href="/recovery/">recovery guide</a> covers the case where the signed uninstall cannot be used.
+      Run the install command again with <code>--uninstall</code> added at the end (add <code>--dry-run</code> to preview). This removes the Kooby files from the visible storage, and the system part completes on the Kobo's next start after you eject. Your reading data under <code>.adds/koob-p4-r1/data</code> is kept; <code>--purge-data</code> deletes it and asks you to type <code>DELETE</code> first. The <a href={url('recovery/')}>recovery guide</a> covers the case where the signed uninstall cannot be used.
     </p>
 
     <h2>Firmware updates</h2>
     <p>
       A stock firmware update removes Kooby from the system partition. Your books and reading data stay, and
       Kooby does nothing until a release lists the new firmware build. To stay on a supported build, do not
-      accept firmware updates while you rely on Kooby. See the <a href="/#devices">supported devices</a>.
+      accept firmware updates while you rely on Kooby. See the <a href={url('#devices')}>supported devices</a>.
     </p>
   </div>
 </Base>

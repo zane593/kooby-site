@@ -1,9 +1,12 @@
+---
+import { url } from '../lib/url';
+---
 <footer class="site-footer">
   <div class="wrap">
     <nav class="site-footer__links" aria-label="Footer">
-      <a href="/security/">Security</a>
-      <a href="/recovery/">Recovery</a>
-      <a href="/license/">License</a>
+      <a href={url('security/')}>Security</a>
+      <a href={url('recovery/')}>Recovery</a>
+      <a href={url('license/')}>License</a>
       <a href="https://github.com/zane593/kooby-releases">Release repository</a>
     </nav>
     <p>Kooby is a private beta reading app for Kobo e-readers.</p>
