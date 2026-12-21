@@ -83,12 +83,12 @@ if (existsSync(indexPath)) {
   check(/\brefused\b/i.test(html), 'unsupported devices are marked refused');
   check(/stock firmware update removes Kooby/i.test(html), 'stock firmware update caveat is present');
 
-  // Install summary with the published release's command and hashes (v0.2.2, zane593/kooby-releases).
+  // Install summary with the published release's command and hashes (v0.2.1, zane593/kooby-releases).
   const RELEASE = {
-    version: '0.2.2',
+    version: '0.2.1',
     repo: 'zane593/kooby-releases',
     installer: '81b23545a7efa1c2bae81f90bb77ca3ff6ad05640042b88bea156e0e9defe2bb',
-    verifier: '7e5d1f9cac468fadc8a93a44a33f38b9302130e8c24e0c7391b2dae870fde55b',
+    verifier: '5c8273427143f746a598abdf21377d1cb1e7784b4b5f32ec5e9c349218d8a7df',
   };
   const COMMAND =
     `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
@@ -100,7 +100,7 @@ if (existsSync(indexPath)) {
   const install = installMatch ? installMatch[0] : '';
   check(install.length > 0, 'install section can be read');
   check(!/PLACEHOLDER/.test(install) && !/>[^<]*placeholder/i.test(install), 'install section has no placeholder token or text left');
-  check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.2 command');
+  check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.1 command');
   check(install.includes(RELEASE.installer), 'install section shows the installer SHA-256');
   check(install.includes(RELEASE.verifier), 'install section shows the Mac verifier SHA-256');
   check(html.includes(`href="${BASE}install/"`) && install.includes(`href="${BASE}install/"`), 'install section links to the full guide');
