@@ -43,10 +43,10 @@ const screens = [
 ];
 
 const release = {
-  version: '0.2.1',
+  version: '0.2.3',
   repo: 'zane593/kooby-releases',
   installer: '81b23545a7efa1c2bae81f90bb77ca3ff6ad05640042b88bea156e0e9defe2bb',
-  verifier: '5c8273427143f746a598abdf21377d1cb1e7784b4b5f32ec5e9c349218d8a7df',
+  verifier: 'a447c763afbbea210ec82de88864552671b1c8a18de099ac262c7f6e0e9519c1',
 };
 const installCommand =
   `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
@@ -68,8 +68,8 @@ const roadmap = [
     body: 'A minimal system update. After it was installed over Wi-Fi, Kooby no longer opened, so it is no longer offered. Reading data was not affected.',
   },
   {
-    title: 'v0.2.3 — planned',
-    body: 'A fix for the v0.2.2 system update, validated on a Kobo over the air before it is called done.',
+    title: 'v0.2.3 — released',
+    body: 'A system update that fixes v0.2.2: Kooby opens after the restart, and a system update that cannot start Kooby goes back by itself after three restarts.',
   },
   {
     title: 'Before opening to more people',
@@ -93,7 +93,7 @@ const roadmap = [
         </p>
         <div class="hero__meta">
           <span class="badge">Private beta</span>
-          <span class="muted">v0.2.1 is the current release, for the Kobo Clara Colour.</span>
+          <span class="muted">v0.2.3 is the current release, for the Kobo Clara Colour.</span>
         </div>
         <div class="hero__actions">
           <a class="button" href="#points">See what makes it different</a>
@@ -240,7 +240,7 @@ const roadmap = [
         <p class="label">Install</p>
         <h2 id="install-title" class="heading">Install from a computer</h2>
         <p class="section__intro">
-          Kooby is a private beta. The command below installs the signed v0.2.1 from the Release repository
+          Kooby is a private beta. The command below installs the signed v0.2.3 from the Release repository
           with curl, with no GitHub CLI. It checks the installer against the hash shown here before running
           it, and the installer checks the Mac verifier against the second hash.
         </p>
@@ -303,12 +303,20 @@ const roadmap = [
       </div>
       <div>
         <article class="changelog-entry">
+          <h3>v0.2.3 — December 2026</h3>
+          <p class="label">Private beta · signed release · system update</p>
+          <ul>
+            <li>Fixes the v0.2.2 system update: Kooby opens again after the restart, from v0.2.0 or v0.2.1.</li>
+            <li>If a system update cannot start Kooby, the previous version comes back after three restarts.</li>
+          </ul>
+        </article>
+        <article class="changelog-entry">
           <h3>v0.2.2 — withdrawn, December 2026</h3>
           <p class="label">Known issue · do not install over Wi-Fi</p>
           <ul>
             <li>
               After the system update over Wi-Fi from v0.2.0 or v0.2.1, Kooby no longer opens. The Kobo's own reader
-              keeps working, and books and reading data are not affected. Use v0.2.1; a fix will follow.
+              keeps working, and books and reading data are not affected. Fixed in v0.2.3.
             </li>
           </ul>
         </article>
