@@ -43,10 +43,10 @@ const screens = [
 ];
 
 const release = {
-  version: '0.2.0',
+  version: '0.2.1',
   repo: 'zane593/kooby-releases',
   installer: '81b23545a7efa1c2bae81f90bb77ca3ff6ad05640042b88bea156e0e9defe2bb',
-  verifier: '4c6a0548b9283d9d67915e5971937549bdb87b25b10345c117f3e9ec70cc5ec9',
+  verifier: '5c8273427143f746a598abdf21377d1cb1e7784b4b5f32ec5e9c349218d8a7df',
 };
 const installCommand =
   `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
@@ -60,8 +60,8 @@ const roadmap = [
     body: 'Over-the-air app updates and, after a separate consent step, system updates with automatic return to the previous release. Data-compatible releases, a public Release repository, and computer installs with curl instead of gh. The install command and hashes are on this page.',
   },
   {
-    title: 'v0.2.1 — planned',
-    body: 'A small visible app-only improvement, delivered over the air without a restart and confirmed on a Kobo.',
+    title: 'v0.2.1 — released',
+    body: 'An app-only update, delivered over Wi-Fi: the Software update screen names the installed version when it is the latest one.',
   },
   {
     title: 'v0.2.2 — planned',
@@ -89,7 +89,7 @@ const roadmap = [
         </p>
         <div class="hero__meta">
           <span class="badge">Private beta</span>
-          <span class="muted">v0.2.0 is the current release, for the Kobo Clara Colour.</span>
+          <span class="muted">v0.2.1 is the current release, for the Kobo Clara Colour.</span>
         </div>
         <div class="hero__actions">
           <a class="button" href="#points">See what makes it different</a>
@@ -236,7 +236,7 @@ const roadmap = [
         <p class="label">Install</p>
         <h2 id="install-title" class="heading">Install from a computer</h2>
         <p class="section__intro">
-          Kooby is a private beta. The command below installs the signed v0.2.0 from the Release repository
+          Kooby is a private beta. The command below installs the signed v0.2.1 from the Release repository
           with curl, with no GitHub CLI. It checks the installer against the hash shown here before running
           it, and the installer checks the Mac verifier against the second hash.
         </p>
@@ -298,6 +298,13 @@ const roadmap = [
         </p>
       </div>
       <div>
+        <article class="changelog-entry">
+          <h3>v0.2.1 — December 2026</h3>
+          <p class="label">Private beta · signed release · app update</p>
+          <ul>
+            <li>The Software update screen names the installed version when it is the latest one.</li>
+          </ul>
+        </article>
         <article class="changelog-entry">
           <h3>v0.2.0 — December 2026</h3>
           <p class="label">Private beta · signed release</p>
