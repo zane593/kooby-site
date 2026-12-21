@@ -41,10 +41,22 @@ const screens = [
   },
 ];
 
+const release = {
+  version: '0.2.0',
+  repo: 'zane593/kooby-releases',
+  installer: '2bb94e615d27faffc3d7e513e89d05e09dd5c2297a84d53fd9f28ff6f814023c',
+  verifier: '4c6a0548b9283d9d67915e5971937549bdb87b25b10345c117f3e9ec70cc5ec9',
+};
+const installCommand =
+  `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
+  `'https://github.com/${release.repo}/releases/download/v${release.version}/kooby-install.sh' -o "$f" && ` +
+  `echo "${release.installer}  $f" | shasum -a 256 -c - && ` +
+  `sh "$f" --repo ${release.repo} --version ${release.version} --verifier-sha256 ${release.verifier}`;
+
 const roadmap = [
   {
-    title: 'v0.2.0 — in development',
-    body: 'Over-the-air app updates and, after a separate consent step, system updates with automatic return to the previous release. Data-compatible releases, a public Release repository, and computer installs with curl instead of gh. The install command and hashes will appear on this page when it is published.',
+    title: 'v0.2.0 — released',
+    body: 'Over-the-air app updates and, after a separate consent step, system updates with automatic return to the previous release. Data-compatible releases, a public Release repository, and computer installs with curl instead of gh. The install command and hashes are on this page.',
   },
   {
     title: 'v0.2.1 — planned',
@@ -223,9 +235,9 @@ const roadmap = [
         <p class="label">Install</p>
         <h2 id="install-title" class="heading">Install from a computer</h2>
         <p class="section__intro">
-          Kooby is a private beta today. The public install command and its hashes arrive when v0.2.0 is
-          signed and published; until then the fields below are clearly marked placeholders. The command uses
-          curl against the Release repository, with no GitHub CLI.
+          Kooby is a private beta. The command below installs the signed v0.2.0 from the Release repository
+          with curl, with no GitHub CLI. It checks the installer against the hash shown here before running
+          it, and the installer checks the Mac verifier against the second hash.
         </p>
       </div>
       <div class="install-grid">
@@ -236,8 +248,9 @@ const roadmap = [
             </li>
             <li>Connect the Kobo by USB and tap <strong>Connect</strong> on the device.</li>
             <li>
-              On an Apple Silicon Mac, run the command from this page when it is published. It fetches the
-              installer from the Release repository, checks its SHA-256, then runs it.
+              On an Apple Silicon Mac, run the command from this page. It fetches the installer from the
+              Release repository, checks its SHA-256, then runs it. Add <code>--dry-run</code> at the end for a
+              preview that writes nothing.
             </li>
             <li>
               The installer verifies the signed release, your model, firmware and free space before writing
@@ -249,25 +262,24 @@ const roadmap = [
           </p>
         </div>
         <div>
-          <div class="placeholder" data-placeholder="install-command">
-            <p class="placeholder__label">Placeholder — install command (filled in when v0.2.0 is published)</p>
-            <pre><code>INSTALL_COMMAND_PLACEHOLDER</code></pre>
+          <div class="placeholder" data-release="install-command">
+            <p class="placeholder__label">Install command — Kooby v{release.version}</p>
+            <pre><code>{installCommand}</code></pre>
           </div>
-          <div class="placeholder" data-placeholder="installer-hash">
+          <div class="placeholder" data-release="hashes">
             <dl>
               <div>
-                <dt>Placeholder — installer SHA-256</dt>
-                <dd>INSTALLER_SHA256_PLACEHOLDER</dd>
+                <dt>Installer SHA-256 (kooby-install.sh)</dt>
+                <dd>{release.installer}</dd>
               </div>
               <div>
-                <dt>Placeholder — Mac verifier SHA-256</dt>
-                <dd>VERIFIER_SHA256_PLACEHOLDER</dd>
+                <dt>Mac verifier SHA-256 (koob-dist-darwin-arm64)</dt>
+                <dd>{release.verifier}</dd>
               </div>
             </dl>
           </div>
           <p class="note">
-            No command or real hash is shown until a release fills these placeholders. Never install from a
-            command copied from anywhere else.
+            Copy the command only from this page. Never install from a command copied from anywhere else.
           </p>
         </div>
       </div>
@@ -285,6 +297,21 @@ const roadmap = [
         </p>
       </div>
       <div>
+        <article class="changelog-entry">
+          <h3>v0.2.0 — December 2026</h3>
+          <p class="label">Private beta · signed release</p>
+          <ul>
+            <li>
+              Updates over Wi-Fi: app updates open as a trial and go back by themselves if Kooby does not start;
+              system updates wait for Restart now and are kept or returned together with the app.
+            </li>
+            <li>Install from a Mac with curl and two hashes on this page; no GitHub account needed.</li>
+            <li>
+              Every update and failure path was run on one Kobo Clara Colour with test releases before signing;
+              not run on a device: a battery below 20 %, a network without internet, power loss during an update.
+            </li>
+          </ul>
+        </article>
         <article class="changelog-entry">
           <h3>v0.1.3 — 16 December 2026</h3>
           <p class="label">Private pre-release · installed on one Kobo</p>

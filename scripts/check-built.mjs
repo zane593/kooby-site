@@ -78,15 +78,26 @@ if (existsSync(indexPath)) {
   check(/\brefused\b/i.test(html), 'unsupported devices are marked refused');
   check(/stock firmware update removes Kooby/i.test(html), 'stock firmware update caveat is present');
 
-  // Install summary with a clearly labelled placeholder for command and hashes.
+  // Install summary with the published release's command and hashes (v0.2.0, zane593/kooby-releases).
+  const RELEASE = {
+    version: '0.2.0',
+    repo: 'zane593/kooby-releases',
+    installer: '2bb94e615d27faffc3d7e513e89d05e09dd5c2297a84d53fd9f28ff6f814023c',
+    verifier: '4c6a0548b9283d9d67915e5971937549bdb87b25b10345c117f3e9ec70cc5ec9',
+  };
+  const COMMAND =
+    `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
+    `'https://github.com/${RELEASE.repo}/releases/download/v${RELEASE.version}/kooby-install.sh' -o "$f" && ` +
+    `echo "${RELEASE.installer}  $f" | shasum -a 256 -c - && ` +
+    `sh "$f" --repo ${RELEASE.repo} --version ${RELEASE.version} --verifier-sha256 ${RELEASE.verifier}`;
+  const decode = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&gt;/g, '>').replace(/&lt;/g, '<');
   const installMatch = html.match(/<section\b[^>]*id="install"[^>]*>[\s\S]*?<\/section>/i);
   const install = installMatch ? installMatch[0] : '';
   check(install.length > 0, 'install section can be read');
-  check(/placeholder/i.test(install), 'install section clearly labels the placeholder');
-  check(install.includes('INSTALL_COMMAND_PLACEHOLDER'), 'install command placeholder is present');
-  check(install.includes('INSTALLER_SHA256_PLACEHOLDER'), 'installer hash placeholder is present');
-  check(install.includes('VERIFIER_SHA256_PLACEHOLDER'), 'verifier hash placeholder is present');
-  check(!/[a-f0-9]{64}/i.test(install), 'install section does not show a fabricated real-looking hash');
+  check(!/PLACEHOLDER/.test(install) && !/>[^<]*placeholder/i.test(install), 'install section has no placeholder token or text left');
+  check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.0 command');
+  check(install.includes(RELEASE.installer), 'install section shows the installer SHA-256');
+  check(install.includes(RELEASE.verifier), 'install section shows the Mac verifier SHA-256');
   check(/href="\/install\/"/i.test(install), 'install section links to the full guide');
   check(/kooby-releases/.test(install), 'install section references the Release repository');
 
