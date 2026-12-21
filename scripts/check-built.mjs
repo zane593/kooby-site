@@ -107,6 +107,7 @@ if (existsSync(indexPath)) {
   check(/kooby-releases/.test(install), 'install section references the Release repository');
 
   // Changelog and road map.
+  check(!/arrives with v0\.2\.0|is available to invited testers/i.test(html), 'the hero does not call v0.2.0 a future release');
   check(/0\.1\.3/.test(html), 'changelog mentions 0.1.3');
   check(/16 December 2026|2026-12-16/.test(html), 'changelog dates 0.1.3');
   const roadmapMatch = html.match(/<section\b[^>]*id="roadmap"[^>]*>[\s\S]*?<\/section>/i);

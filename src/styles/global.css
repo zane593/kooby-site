@@ -576,6 +576,7 @@ code {
 }
 
 .placeholder dd {
+  overflow-wrap: anywhere;
   margin: 0.15rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.88rem;

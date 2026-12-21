@@ -16,8 +16,8 @@ import { url } from '../lib/url';
       Your books and your Kooby reading data are not touched by steps 1 to 4.
     </p>
     <p class="muted">
-      v0.2.0 is not published yet. Two-slot system updates, joint confirmation and automatic return are verified
-      on a host (E1/E2) and have not run on a Kobo (E4 NOT_RUN).
+      Two-slot system updates, joint confirmation and automatic return were run on one Kobo Clara Colour
+      (4.46.23852) with test releases. Power loss during an update was only simulated on a computer.
     </p>
 
     <h2>Supported firmware</h2>
@@ -129,7 +129,7 @@ import { url } from '../lib/url';
       Automatic return works for both over-the-air app updates (after 2 failed launches or 6 unconfirmed launches)
       and system updates (after 3 unconfirmed boots via <code>MAX_BOOT_ATTEMPTS</code>, or app failure, returning
       the previous slot and previous app together). A computer install over an existing confirmed release also
-      applies the app as a trial. All of this is host-tested (E1/E2); none of it has run on a Kobo (E4 NOT_RUN).
+      applies the app as a trial. Return of an app and of a system update was run on one Kobo with test releases; the rest is host-tested.
       If a release misbehaves: step 1 or 3 here, then wait for a newer release.
     </p>
 
