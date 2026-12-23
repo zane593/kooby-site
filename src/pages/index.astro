@@ -43,10 +43,10 @@ const screens = [
 ];
 
 const release = {
-  version: '0.2.3',
+  version: '0.2.4',
   repo: 'zane593/kooby-releases',
   installer: '81b23545a7efa1c2bae81f90bb77ca3ff6ad05640042b88bea156e0e9defe2bb',
-  verifier: 'a447c763afbbea210ec82de88864552671b1c8a18de099ac262c7f6e0e9519c1',
+  verifier: '71ab6ff4851ced6ea06c23102c93a8fd0d8afdb32b915bd11d308e28bea4564f',
 };
 const installCommand =
   `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
@@ -72,6 +72,10 @@ const roadmap = [
     body: 'A system update that fixes v0.2.2: Kooby opens after the restart, and a system update that cannot start Kooby goes back by itself after three restarts.',
   },
   {
+    title: 'v0.2.4 — released',
+    body: 'An app-only update with two fixes: covers on the library shelf show in colour on the Clara Colour, and a horizontal swipe turns the page in the reader.',
+  },
+  {
     title: 'Before opening to more people',
     body: 'Automatic over-the-air pickup of signed trust documents (for key revocation) must ship before Kooby is opened beyond its maintainer. Other Kobo models and firmware builds will be listed only after real-device acceptance.',
   },
@@ -93,7 +97,7 @@ const roadmap = [
         </p>
         <div class="hero__meta">
           <span class="badge">Private beta</span>
-          <span class="muted">v0.2.3 is the current release, for the Kobo Clara Colour.</span>
+          <span class="muted">v0.2.4 is the current release, for the Kobo Clara Colour.</span>
         </div>
         <div class="hero__actions">
           <a class="button" href="#points">See what makes it different</a>
@@ -240,7 +244,7 @@ const roadmap = [
         <p class="label">Install</p>
         <h2 id="install-title" class="heading">Install from a computer</h2>
         <p class="section__intro">
-          Kooby is a private beta. The command below installs the signed v0.2.3 from the Release repository
+          Kooby is a private beta. The command below installs the signed v0.2.4 from the Release repository
           with curl, with no GitHub CLI. It checks the installer against the hash shown here before running
           it, and the installer checks the Mac verifier against the second hash.
         </p>
@@ -302,6 +306,14 @@ const roadmap = [
         </p>
       </div>
       <div>
+        <article class="changelog-entry">
+          <h3>v0.2.4 — December 2026</h3>
+          <p class="label">Private beta · signed release · app update</p>
+          <ul>
+            <li>Covers on the library shelf show in colour on the Kobo Clara Colour. Pictures inside books stay grey.</li>
+            <li>A horizontal swipe turns the page in the reader. To select text, hold first, then drag.</li>
+          </ul>
+        </article>
         <article class="changelog-entry">
           <h3>v0.2.3 — December 2026</h3>
           <p class="label">Private beta · signed release · system update</p>

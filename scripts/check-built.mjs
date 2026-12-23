@@ -83,12 +83,12 @@ if (existsSync(indexPath)) {
   check(/\brefused\b/i.test(html), 'unsupported devices are marked refused');
   check(/stock firmware update removes Kooby/i.test(html), 'stock firmware update caveat is present');
 
-  // Install summary with the published release's command and hashes (v0.2.3, zane593/kooby-releases).
+  // Install summary with the published release's command and hashes (v0.2.4, zane593/kooby-releases).
   const RELEASE = {
-    version: '0.2.3',
+    version: '0.2.4',
     repo: 'zane593/kooby-releases',
     installer: '81b23545a7efa1c2bae81f90bb77ca3ff6ad05640042b88bea156e0e9defe2bb',
-    verifier: 'a447c763afbbea210ec82de88864552671b1c8a18de099ac262c7f6e0e9519c1',
+    verifier: '71ab6ff4851ced6ea06c23102c93a8fd0d8afdb32b915bd11d308e28bea4564f',
   };
   const COMMAND =
     `f=$(mktemp) && curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 ` +
@@ -100,7 +100,7 @@ if (existsSync(indexPath)) {
   const install = installMatch ? installMatch[0] : '';
   check(install.length > 0, 'install section can be read');
   check(!/PLACEHOLDER/.test(install) && !/>[^<]*placeholder/i.test(install), 'install section has no placeholder token or text left');
-  check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.3 command');
+  check(decode(install).includes(COMMAND), 'install section shows the exact v0.2.4 command');
   check(install.includes(RELEASE.installer), 'install section shows the installer SHA-256');
   check(install.includes(RELEASE.verifier), 'install section shows the Mac verifier SHA-256');
   check(html.includes(`href="${BASE}install/"`) && install.includes(`href="${BASE}install/"`), 'install section links to the full guide');
@@ -115,7 +115,7 @@ if (existsSync(indexPath)) {
   check(roadmap.length > 0, 'roadmap section can be read');
   check(/0\.2\.0/.test(roadmap), 'roadmap mentions v0.2.0');
   check(/over-the-air/i.test(roadmap), 'roadmap mentions over-the-air updates');
-  check(/0\.2\.1/.test(roadmap) && /0\.2\.2/.test(roadmap) && /0\.2\.3 — released/.test(roadmap), 'roadmap mentions v0.2.1, v0.2.2 and v0.2.3 released');
+  check(/0\.2\.1/.test(roadmap) && /0\.2\.2/.test(roadmap) && /0\.2\.3 — released/.test(roadmap) && /0\.2\.4 — released/.test(roadmap), 'roadmap mentions v0.2.1, v0.2.2, and v0.2.3 and v0.2.4 released');
 
   // Footer links and the v1.0 source note.
   check(html.includes(`href="${BASE}security/"`) && /security/i.test(html), 'footer links to the security policy');
