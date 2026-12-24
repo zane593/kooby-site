@@ -1,4 +1,5 @@
 ---
+import release from '../data/release.json';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -12,7 +13,7 @@ import Base from '../layouts/Base.astro';
 
     <h2>Supported versions</h2>
     <p>
-      Kooby is a private beta (v0.2.4). Only the current <code>main</code> branch receives fixes.
+      Kooby is a private beta (v{release.version}). Only the current <code>main</code> branch receives fixes.
     </p>
 
     <h2>Reporting a vulnerability</h2>

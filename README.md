@@ -22,7 +22,9 @@ URL respects the base path. It reads `SITE_URL` and `BASE_PATH` like the build d
   are the pages linked from its install section and footer.
 - `public/screens/` lists the PNG renders the homepage expects; see `docs/screens.md`. The site
   builds and passes without them until real renders from Kooby's own drawing code are supplied.
-- The install command and hashes on the page are clearly marked placeholders until a release fills them.
+- The current version, install command and hashes come from `src/data/release.json`. After a release, in the Kooby repository:
+  `python3 -I tools/release/release_ops.py site-data --assets ASSETS > src/data/release.json` (with this path); add
+  `--check FILE` to compare an existing file with the signed assets. Changelog and roadmap text is written by hand.
 - Dependencies are pinned exactly in `package.json`: `astro` 7.5.2, `tailwindcss` 4.3.5 and
   `@tailwindcss/vite` 4.3.5 (all MIT). `package-lock.json` is kept.
 - Dependency licences and notices: `docs/DEPENDENCY-LICENSES.md`; the notice published with the site is
